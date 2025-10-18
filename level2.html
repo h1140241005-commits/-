@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDGs 性別平權</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#e0f4ff; }
+    header { position:fixed; top:0; left:0; right:0; height:60px; background:#ffffffcc; display:flex; align-items:center; justify-content:space-between; padding:0 20px; box-shadow:0 2px 5px rgba(0,0,0,0.2); }
+    header h1 { margin:0; font-size:20px; color:#2c3e50; }
+    #score { font-size:18px; font-weight:bold; }
+    #village { position:relative; width:100%; height:100vh; background:url('https://i.imgur.com/fJtYt0P.png') center/cover no-repeat; }
+    .house { position:absolute; width:80px; height:80px; background:url('https://i.imgur.com/9z9ZQ0M.png') center/cover no-repeat; cursor:pointer; }
+    #quizBox { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:20px; box-shadow:0 5px 15px rgba(0,0,0,0.3); width:300px; display:none; border-radius:8px; }
+    #quizBox h2 { font-size:16px; }
+    #quizBox button { margin-top:10px; width:100%; }
+    #resultBox { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.6); display:none; align-items:center; justify-content:center; }
+    #resultContent { background:white; padding:20px; text-align:center; border-radius:8px; width:260px; }
+    #resultContent button, #resultContent a { margin-top:15px; display:block; width:100%; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SDGs 性別平權</h1>
+    <div id="score">答對：0 / 10</div>
+  </header>
+  <div id="village"></div>
+  <div id="quizBox">
+    <h2 id="question"></h2>
+    <div id="options"></div>
+  </div>
+  <div id="resultBox">
+    <div id="resultContent"></div>
+  </div>
+  <script>
+    const questions=[{q:"男女應享有同工同酬的工作機會與待遇。",opts:["正確","錯誤"],a:0},{q:"只有女性需要關心性別平等議題。",opts:["正確","錯誤"],a:1},{q:"每個人都應該擁有追求教育的權利，不分性別。",opts:["正確","錯誤"],a:0},{q:"男性不能成為護理師或幼教老師。",opts:["正確","錯誤"],a:1},{q:"家務與育兒責任應共同分擔。",opts:["正確","錯誤"],a:0},{q:"性別刻板印象會限制人的發展。",opts:["正確","錯誤"],a:0},{q:"女性在某些國家仍無法接受教育。",opts:["正確","錯誤"],a:0},{q:"尊重多元性別是性別平等的一部分。",opts:["正確","錯誤"],a:0},{q:"只有女生需要學會保護自己，男生不需要。",opts:["正確","錯誤"],a:1},{q:"性別平等可以讓社會更進步與和平。",opts:["正確","錯誤"],a:0}];
+    let score=0,answered=0;
+    const village=document.getElementById('village');
+    const quizBox=document.getElementById('quizBox');
+    const questionEl=document.getElementById('question');
+    const optionsEl=document.getElementById('options');
+    const scoreEl=document.getElementById('score');
+    const resultBox=document.getElementById('resultBox');
+    function shuffle(arr){return arr.sort(()=>Math.random()-0.5);}    
+    function createHouses(){shuffle([...Array(10).keys()]).forEach((i,idx)=>{const h=document.createElement('div');h.className='house';h.style.top=(20+idx*5)%70+20+'%';h.style.left=(10+idx*8)%80+10+'%';h.dataset.index=i;h.onclick=()=>openQuiz(i,h);village.appendChild(h);});}
+    function openQuiz(i,house){if(house.dataset.answered)return;const q=questions[i];quizBox.style.display='block';questionEl.textContent=q.q;optionsEl.innerHTML='';q.opts.forEach((opt,idx)=>{const btn=document.createElement('button');btn.textContent=opt;btn.onclick=()=>checkAnswer(idx,q.a,house);optionsEl.appendChild(btn);});}
+    function checkAnswer(sel,ans,house){answered++;if(sel===ans){score++;}scoreEl.textContent=`答對：${score} / 10`;house.dataset.answered=true;house.style.filter='grayscale(100%)';quizBox.style.display='none';if(answered===10)finish();}
+    function finish(){resultBox.style.display='flex';const c=document.getElementById('resultContent');if(score>=8){c.innerHTML=`<h3>恭喜過關！</h3><p>答對 ${score} 題</p><a href="level2.html"><button>前往下一關</button></a>`;}else{c.innerHTML=`<h3>尚未通過</h3><p>答對 ${score} 題</p><button onclick="location.reload()">重新挑戰</button>`;}}
+    createHouses();
+  </script>
+</body>
+</html>

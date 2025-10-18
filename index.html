@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>SDGs 性別平權</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#e0f2f1; }
+    header { display:flex; justify-content:space-between; padding:10px; background:#00796b; color:white; }
+    #village { position:relative; width:100%; height:80vh; background:#c8e6c9; overflow:hidden; }
+    .hut { width:80px; height:80px; background:brown; position:absolute; cursor:pointer; border:3px solid #5d4037; border-radius:5px; }
+    #questionBox { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:20px; border:2px solid #333; display:none; width:300px; }
+    button { margin-top:10px; }
+    #resultBox { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:20px; border:2px solid #333; display:none; width:300px; text-align:center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>SDGs 性別平權</div>
+    <div>答對題數：<span id="score">0</span>/10</div>
+  </header>
+
+  <div id="village">
+    <div class="hut" style="top:50px; left:100px;"></div>
+    <div class="hut" style="top:150px; left:250px;"></div>
+    <div class="hut" style="top:220px; left:450px;"></div>
+    <div class="hut" style="top:90px; left:600px;"></div>
+    <div class="hut" style="top:300px; left:180px;"></div>
+    <div class="hut" style="top:350px; left:400px;"></div>
+    <div class="hut" style="top:260px; left:700px;"></div>
+    <div class="hut" style="top:380px; left:850px;"></div>
+    <div class="hut" style="top:120px; left:900px;"></div>
+    <div class="hut" style="top:200px; left:1000px;"></div>
+  </div>
+
+  <div id="questionBox">
+    <div id="questionText"></div>
+    <div id="options"></div>
+  </div>
+
+  <div id="resultBox">
+    <div id="resultText"></div>
+    <button id="retryBtn">重新挑戰</button>
+    <button id="nextBtn" style="display:none;" onclick="location.href='level2.html'">下一關</button>
+  </div>
+
+  <script>
+    const questions = [
+      {q:"性別平權是聯合國哪一項永續發展目標?", options:["SDG3","SDG5","SDG7"], answer:1},
+      {q:"下列哪個行為有助於性別平等?", options:["尊重每個人的選擇","只讓男生當領導","女生不適合念理工"], answer:0},
+      {q:"性別刻板印象的例子是?", options:["女生不能當工程師","每個人都應有平等機會","多元尊重"], answer:0},
+      {q:"性別平等的核心精神是?", options:["歧視","壓迫","尊重與平等"], answer:2},
+      {q:"下列何者屬於性別不平等問題?", options:["家事只讓女性做","男女共享育兒","支持女性就業"], answer:0},
+      {q:"提倡性別平等的目的?", options:["促進社會公平","限制他人權利","加強性別差異"], answer:0},
+      {q:"下列哪個是性別暴力?", options:["霸凌與歧視","互相尊重","性別友善"], answer:0},
+      {q:"男生也可以當護士或幼教老師嗎?", options:["不可以","可以","不確定"], answer:1},
+      {q:"女生可以擔任總統嗎?", options:["不可以","可以","看運氣"], answer:1},
+      {q:"推動性別平權需要誰參與?", options:["只有政府","每個人","只有女性"], answer:1}
+    ];
+
+    let current = 0;
+    let score = 0;
+    const huts = document.querySelectorAll('.hut');
+
+    huts.forEach((hut, index) => {
+      hut.addEventListener('click', () => showQuestion(index));
+    });
+
+    function showQuestion(i) {
+      if (current !== i) return;
+      const qb = document.getElementById('questionBox');
+      qb.style.display = 'block';
+      document.getElementById('questionText').innerText = questions[i].q;
+      const optDiv = document.getElementById('options');
+      optDiv.innerHTML = '';
+      questions[i].options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.innerText = opt;
+        btn.onclick = () => answer(i, idx);
+        optDiv.appendChild(btn);
+      });
+    }
+
+    function answer(i, idx) {
+      if (idx === questions[i].answer) score++;
+      document.getElementById('score').innerText = score;
+      document.getElementById('questionBox').style.display = 'none';
+      current++;
+      if (current >= questions.length) endGame();
+    }
+
+    function endGame() {
+      const rb = document.getElementById('resultBox');
+      rb.style.display = 'block';
+      if (score >= 8) {
+        document.getElementById('resultText').innerText = `恭喜！通過第一關！共答對 ${score} 題`;
+        document.getElementById('nextBtn').style.display = 'inline-block';
+      } else {
+        document.getElementById('resultText').innerText = `尚未通過，答對 ${score} 題，請重新挑戰！`;
+        document.getElementById('retryBtn').onclick = () => location.reload();
+      }
+    }
+  </script>
+</body>
+</html>
